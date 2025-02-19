@@ -114,10 +114,21 @@ def compare_repositories(username1, username2, repository1, repository2, token=N
     Compare all files with the same name in two different repositories.
     """
 
-    # Display a message and retrieve all files from both repositories.
     print(f"{YELLOW}\nFetching file lists...{RESET}")
-    files1 = get_all_files_recursively(username1, repository1, "", token)
-    files2 = get_all_files_recursively(username2, repository2, "", token)
+
+    # Parse the first repository input (repository plus optional path).
+    repository1_parts = repository1.strip("/").split("/", 1)
+    repository1_name = repository1_parts[0]
+    repository1_path = repository1_parts[1] if len(repository1_parts) > 1 else ""
+
+    # Parse the second repository input (repository plus optional path).
+    repository2_parts = repository2.strip("/").split("/", 1)
+    repository2_name = repository2_parts[0]
+    repository2_path = repository2_parts[1] if len(repository2_parts) > 1 else ""
+
+    # Retrieve all files from both repositories, restricted (if any) by the parsed paths.
+    files1 = get_all_files_recursively(username1, repository1_name, repository1_path, token)
+    files2 = get_all_files_recursively(username2, repository2_name, repository2_path, token)
 
     # Find files with matching names in both repositories.
     matching_filenames = set(files1.keys()).intersection(set(files2.keys()))
@@ -128,10 +139,10 @@ def compare_repositories(username1, username2, repository1, repository2, token=N
         return [], 0, 0, 0
 
     # Initialize variables for similarity calculation.
-    total_similarity = 0
     file_count = 0
-    skipped_files = 0
     report = []
+    skipped_files = 0
+    total_similarity = 0
 
     # Create a progress bar for file comparison.
     with tqdm(
@@ -147,8 +158,8 @@ def compare_repositories(username1, username2, repository1, repository2, token=N
             file2_path = files2[filename]
 
             # Fetch file content from both repositories.
-            file1_data = fetch_github_content(username1, repository1, file1_path, token)
-            file2_data = fetch_github_content(username2, repository2, file2_path, token)
+            file1_data = fetch_github_content(username1, repository1_name, file1_path, token)
+            file2_data = fetch_github_content(username2, repository2_name, file2_path, token)
 
             # Check if both files were successfully retrieved.
             if file1_data and file2_data:
@@ -178,7 +189,7 @@ def compare_repositories(username1, username2, repository1, repository2, token=N
     # Calculate average similarity across all compared files
     average_similarity = (total_similarity / file_count) if file_count > 0 else 0
 
-    return report, average_similarity, file_count, skipped_files
+    return average_similarity, file_count, report, skipped_files
 
 
 def main():
@@ -199,11 +210,11 @@ def main():
         username1 = input().strip()
         sys.stdout.write(RESET)
 
-        # Prompt for the first student's repository name.
-        print(f"Enter {username1}'s repository name: ", end="")
+        # Prompt for the first student's repository name (with optional subpath).
+        print(f"Enter the name of the first student repository (optionally include a sub-folder path): ", end="")
         sys.stdout.flush()
         sys.stdout.write(CYAN)
-        repo1 = input().strip()
+        repository1 = input().strip()
         sys.stdout.write(RESET)
 
         # Prompt for the second student's GitHub username.
@@ -213,11 +224,11 @@ def main():
         username2 = input().strip()
         sys.stdout.write(RESET)
 
-        # Prompt for the second student's repository name.
-        print(f"Enter {username2}'s repository name: ", end="")
+        # Prompt for the second student's repository name (with optional subpath).
+        print(f"Enter the name of the second student repository (optionally include a sub-folder path): ", end="")
         sys.stdout.flush()
         sys.stdout.write(CYAN)
-        repo2 = input().strip()
+        repository2 = input().strip()
         sys.stdout.write(RESET)
 
         # Prompt for an optional GitHub token to avoid API rate limits.
@@ -232,7 +243,7 @@ def main():
         sys.stdout.write(RESET)
 
         # Compare repositories and retrieve similarity report.
-        report, average_similarity, file_count, skipped_files = compare_repositories(username1, username2, repo1, repo2, token)
+        average_similarity, file_count, report, skipped_files = compare_repositories(username1, username2, repository1, repository2, token)
 
         # Display results if files were compared.
         if file_count > 0:
