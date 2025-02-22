@@ -232,7 +232,7 @@ def main():
         sys.stdout.write(RESET)
 
         # Prompt for an optional GitHub token to avoid API rate limits.
-        print("\nNOTE: For large repository or to avoid rate limits, a GitHub token is recommended.")
+        print(f"\n{YELLOW}NOTE: for large repository or to avoid rate limits, a GitHub token is recommended.{RESET}")
         print("Enter your GitHub token (leave blank if you don't have one): ", end="")
         sys.stdout.flush()
         sys.stdout.write(CYAN)
