@@ -45,13 +45,14 @@ The goal of this project is to provide an efficient and user-friendly command-li
 
 ## 📂 <span id="files-description">File description</span>
 
-| **FILE**           | **DESCRIPTION**                                   |
-| :----------------: | ------------------------------------------------- |
-| `main.py`          | Main script that runs the program.                |
-| `requirements.txt` | List of dependencies required for the script.     |
-| `tests`            | Test folder containing example cases.             |
-| `.gitignore`       | Specifies files and folders to be ignored by Git. |
-| `README.md`        | The readme file you are currently reading 😉.     |
+| **FILE**           | **DESCRIPTION**                                     |
+| :----------------: | --------------------------------------------------- |
+| `assets`           | Contains the resources required for the repository. |
+| `main.py`          | Main script that runs the program.                  |
+| `requirements.txt` | List of dependencies required for the script.       |
+| `tests`            | Test folder containing example cases.               |
+| `.gitignore`       | Specifies files and folders to be ignored by Git.   |
+| `README.md`        | The readme file you are currently reading 😉.       |
 
 ## 💻 <span id="installation_and_how_to_use">Installation and how to use</span>
 
@@ -128,6 +129,10 @@ python main.py
 **Interpreting the results:**
 
 Studies conducted within the Holberton School framework have shown that a similarity score above 70% is often an indication of partial code duplication, whereas scores below this threshold typically reflect normal similarities due to common coding practices.
+
+<p align="center">
+    <img src="./assets/images/screenshot-tests.webp" alt="Tests screenshot">
+</p>
 
 ## 🔧 <span id="whats-next">What's next ?</span>
 
