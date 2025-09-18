@@ -57,7 +57,7 @@ This tool was developed as part of my role as a Software Engineer (SWE) and Educ
 | `requirements.txt` | List of dependencies required for the script.       |
 | `tests`            | Test folder containing example cases.               |
 | `.gitignore`       | Specifies files and folders to be ignored by Git.   |
-| `README.md`        | The readme file you are currently reading 😉.       |
+| `README.md`        | The README file you are currently reading 😉.       |
 
 ## <span id="installation_and_how_to_use">Installation and how to use</span>
 
