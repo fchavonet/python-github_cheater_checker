@@ -61,7 +61,7 @@ This tool was developed as part of my role as a Software Engineer (SWE) and Educ
 
 ## <span id="installation_and_how_to_use">Installation and how to use</span>
 
-### Installation:
+### Installation
 
 1. Clone this repository:
     - Open your preferred Terminal.
@@ -94,7 +94,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**How to use:**
+### How to use
 
 1. Run the script:
 
@@ -132,7 +132,7 @@ python github_cheater_checker.py
 
     - This setup allows you to compare predefined test cases with known similarity levels.
 
-### Interpreting the results:
+### Interpreting the results
 
 Studies conducted within the Holberton School framework have shown that a similarity score above 70% is often an indication of partial code duplication, whereas scores below this threshold typically reflect normal similarities due to common coding practices.
 
