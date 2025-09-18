@@ -1,38 +1,35 @@
-<img  height="50px" align="right" src="https://raw.githubusercontent.com/fchavonet/fchavonet/main/assets/images/logo-python.png" alt="Python logo">
-
 # GitHub Cheater Checker
 
-## 🔖 Table of contents
-
+## Table of contents
 
 <details>
-        <summary>
-            CLICK TO ENLARGE 😇
-        </summary>
-        📄 <a href="#description">Description</a>
-        <br>
-        🎓 <a href="#objectives">Objectives</a>
-        <br>
-        🔨 <a href="#tech-stack">Tech stack</a>
-        <br>
-        📂 <a href="#files-description">Files description</a>
-        <br>
-        💻 <a href="#installation_and_how_to_use">Installation and how to use</a>
-        <br>
-        🔧 <a href="#whats-next">What's next?</a>
-        <br>
-        ♥️ <a href="#thanks">Thanks</a>
-        <br>
-        👷 <a href="#authors">Authors</a>
+    <summary>
+        CLICK TO ENLARGE 😇
+    </summary>
+    <a href="#description">Description</a>
+    <br>
+    <a href="#objectives">Objectives</a>
+    <br>
+    <a href="#tech-stack">Tech stack</a>
+    <br>
+    <a href="#files-description">Files description</a>
+    <br>
+    <a href="#installation_and_how_to_use">Installation and how to use</a>
+    <br>
+    <a href="#whats-next">What's next?</a>
+    <br>
+    <a href="#thanks">Thanks</a>
+    <br>
+    <a href="#authors">Authors</a>
 </details>
 
-## 📄 <span id="description">Description</span>
+## <span id="description">Description</span>
 
 GitHub Cheater Checker is a command-line tool designed to detect plagiarism or cheating in GitHub repositories. It automates the comparison of code by analyzing the content of files across different repositories and providing a similarity report. This helps ensure fairness among students by identifying potential cases of code duplication.
 
 This tool was developed as part of my role as a Software Engineer (SWE) and Educational Manager at Holberton School to maintain academic integrity and streamline the detection process.
 
-## 🎓 <span id="objectives">Objectives</span>
+## <span id="objectives">Objectives</span>
 
 - Provide an efficient and user-friendly command-line tool for comparing GitHub repositories.
 - Generate clear and detailed reports with color-coded outputs to highlight varying levels of similarity.
@@ -40,7 +37,7 @@ This tool was developed as part of my role as a Software Engineer (SWE) and Educ
 - Ensure scalability for analyzing large repositories.
 - Maintain academic integrity by detecting potential cases of code duplication.
 
-## 🔨 <span id="tech-stack">Tech stack</span>
+## <span id="tech-stack">Tech stack</span>
 
 <p align="left">
     <img src="https://img.shields.io/badge/PYTHON-3776ab?logo=python&logoColor=white&style=for-the-badge" alt="Python badge">
@@ -62,16 +59,16 @@ This tool was developed as part of my role as a Software Engineer (SWE) and Educ
 | `.gitignore`       | Specifies files and folders to be ignored by Git.   |
 | `README.md`        | The readme file you are currently reading 😉.       |
 
-## 💻 <span id="installation_and_how_to_use">Installation and how to use</span>
+## <span id="installation_and_how_to_use">Installation and how to use</span>
 
-**Instalation:**
+### Installation:
 
 1. Clone this repository:
     - Open your preferred Terminal.
     - Navigate to the directory where you want to clone the repository.
     - Run the following command:
 
-```
+```bash
 git clone https://github.com/fchavonet/python-github_cheater_checker.git
 ```
 
@@ -79,19 +76,21 @@ git clone https://github.com/fchavonet/python-github_cheater_checker.git
 
 3. Create a virtual environment:
 
-```
-python -m venv venv
+```bash
+python3 -m venv venv
 ```
 
 4. Activate the virtual environment:
 
-```
+```bash
 source venv/bin/activate
 ```
 
+> On Windows: `venv\Scripts\activate`.
+
 5. Install dependencies:
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
@@ -99,8 +98,8 @@ pip install -r requirements.txt
 
 1. Run the script:
 
-```
-python main.py
+```bash
+python github_cheater_checker.py
 ```
 
 2. Enter the required information when prompted:
@@ -118,22 +117,22 @@ python main.py
 5. Test with example files:
 
     - GitHub username:
-    ```
+    ```bash
     fchavonet
     ```
 
     - Repository paths :
-    ```
+    ```bash
     python-github_cheater_checker/tests/first_folder_to_compare/
     ```
 
-    ```
+    ```bash
     python-github_cheater_checker/tests/second_folder_to_compare/
     ```
 
     - This setup allows you to compare predefined test cases with known similarity levels.
 
-**Interpreting the results:**
+### Interpreting the results:
 
 Studies conducted within the Holberton School framework have shown that a similarity score above 70% is often an indication of partial code duplication, whereas scores below this threshold typically reflect normal similarities due to common coding practices.
 
@@ -141,7 +140,7 @@ Studies conducted within the Holberton School framework have shown that a simila
     <img src="./assets/images/screenshot.webp" alt="Screenshot">
 </p>
 
-## 🔧 <span id="whats-next">What's next ?</span>
+## <span id="whats-next">What's next?</span>
 
 - Add the possibility of excluding comments from the comparison.
 - Export reports in a structured format (CSV or JSON).
@@ -149,12 +148,12 @@ Studies conducted within the Holberton School framework have shown that a simila
 - Improve performance for large repositories.
 - Implement a graphical user interface (GUI) for easier use.
 
-## ♥️ <span id="thanks">Thanks</span>
+## <span id="thanks">Thanks</span>
 
 - The Holberton School team for their continuous support and feedback.
 - My students who tested the tool and provided valuable insights.
 
-## 👷 <span id="authors">Authors</span>
+## <span id="authors">Authors</span>
 
 **Fabien CHAVONET**
-- Github: [@fchavonet](https://github.com/fchavonet)
+- GitHub: [@fchavonet](https://github.com/fchavonet)
